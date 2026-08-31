@@ -50,7 +50,7 @@
 
   <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 
-  <script src="ScrollSmoother.js" defer></script>
+  <!--<script src="ScrollSmoother.js" defer></script>-->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
@@ -63,15 +63,20 @@
   <script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
 
   <link rel="stylesheet" type="text/css" href="base.css" />
+  <link rel="stylesheet" type="text/css" href="locomotive-scroll.css" />
+
   <link rel="stylesheet" href="https://use.typekit.net/fxx5dng.css">
   <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.0/dist/locomotive-scroll.min.js"
-    id="external-js"></script>
+  <script src="locomotive-scroll.min.js"></script>
+
+  <!-- Are images loaded yet? -->
+  <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+
 </head>
 
-<body class="smoothWrapper dark:bg-black bg-gray-100 transition-all " data-barba="wrapper">
-  <div id="smooth-wrapper">
+<body class=" dark:bg-black bg-gray-100 transition-all " data-barba="wrapper">
+  <div  style="perspective: 1px;" id="smooth-wrapper">
     <div id="smooth-content">
       <style>
         .customLargeSectionBackground {
@@ -109,6 +114,14 @@
           z-index: 100;
           visibility: hidden;
           opacity: 0;
+        }
+
+        .welcomeLoader {
+          position: fixed;
+          width: 100vw;
+          height: 100vh;
+          pointer-events: none;
+          z-index: 100;
         }
     
     
@@ -155,6 +168,8 @@
           overflow: hidden;
           transition: max-height 0.2s ease-out;
         }
+
+        
       </style>
     
     <!-- horizontal scroll section style -->
@@ -184,13 +199,16 @@
       <div class="loader dark:bg-darkGray bg-gray-100  flex items-center text-center justify-center">
         <div id="loaderText" class="p-10  dark:text-white text-black text-6xl font-extrabold">Home</div>
       </div>
+
+      <div class="welcomeLoader dark:bg-darkGray bg-gray-100  flex items-center text-center justify-center">
+        <div id="loaderTextWelcomeLoader" class="p-10  dark:text-white text-black text-6xl font-extrabold">Miguel Ferreira</div>
+      </div>
     
     
-    <div class="smooth-scroll">
       <main class="smoothContent transition-all dark:bg-black bg-gray-100 transition-all md:px-10 lg:px-0" data-barba="container"
       data-barba-namespace="home">
   
-      <a href="blogs/" nextPageText="Blogs"
+      <!--<a href="blogs/" nextPageText="Blogs"
         class="fixed bottom-0 right-0 z-50 m-6 rounded-xl backdrop-blur-2xl bg-zinc-200/50 dark:bg-zinc-700/60 p-4 text-white hover:rotate-1 transition-all hover:scale-105 border border-zinc-300 dark:border-zinc-600">
         <div class="flex gap-3">
           <div
@@ -206,7 +224,7 @@
             <div class="font-bold tracking-tight text-zinc-500 dark:text-white">Read my first blog post!</div>
           </div>
         </div>
-      </a>
+      </a>-->
   
       <div class="text-white p-4 flex justify-center place-items-center gap-3 md:gap-5 flex-wrap">
   
@@ -217,7 +235,7 @@
   
   
   
-        <button onclick="gsap.to(window, {duration: 1, scrollTo: '#projectsSection'});"
+        <button href="#projectsSection" data-scroll-to
           class="text-sm mt-6 border-2 dark:border-0 border-green-200 font-mono flex flex-row tracking-widest gap-1.5 place-items-center rounded-lg px-1 py-0.5 font-bold text-green-500 bg-green-100 bg-opacity-100 dark:bg-opacity-10 transition-all hover:bg-opacity-100 hover:shadow-green-300/20 hover:shadow-xl hover:scale-105 hover:-rotate-2">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
             <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
@@ -233,7 +251,7 @@
           Blog
         </a>
   
-        <button onclick="gsap.to(window, {duration: 1, scrollTo: '#aboutSection'});"
+        <button href="#aboutSection" data-scroll-to
           class="text-sm mt-6 font-mono border-2 dark:border-0 border-blue-200 flex flex-row tracking-widest gap-1.5 place-items-center rounded-lg px-1 py-0.5 font-bold text-blue-500 bg-blue-100 bg-opacity-100 dark:bg-opacity-10 transition-all hover:bg-opacity-100 hover:shadow-blue-300/20 hover:shadow-xl hover:scale-105 hover:rotate-2">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd"
@@ -243,7 +261,7 @@
           What else?
         </button>
   
-        <button onclick="gsap.to(window, {duration:1, scrollTo: '#contacts'});"
+        <button href="#contacts" data-scroll-to
           class="text-sm mt-6 font-mono border-2 dark:border-0 border-orange-200 flex flex-row tracking-widest gap-1.5 place-items-center rounded-lg px-1 py-0.5 font-bold text-yellow-500 bg-yellow-100 bg-opacity-100 dark:bg-opacity-10 transition-all hover:bg-opacity-100 hover:shadow-yellow-300/20 hover:shadow-xl hover:scale-105 hover:rotate-2">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd"
@@ -257,19 +275,31 @@
   
       </div>
   
-    <div class="containerHorizontal">
+    <div class="containerHorizontal" >
       <!-- STARTS COMPLETO AND BLINKY -->
       <div class="mt-0 p-6 grid grid-cols-10">
-        <div id="myCanva"
+        <div id="myCanva_1"
           class="z-20 h-full relative col-span-10 lg:col-start-2 lg:col-span-8 2xl:col-start-3 2xl:col-span-6">
   
           <!-- First row of apps -->
           <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
+           
             <!-- Completo card -->
             <div style="background: linear-gradient(180deg, #151614 0%, #30322E 100%); max-height: 80vh"
               class="completo_card cols-span-1 overflow-clip flex flex-col justify-between rounded-2xl border-4 border-gray-200 px-8 pt-8 dark:border-2 dark:border-zinc-800">
               <!-- Header -->
-              <div class="flex flex-row items-center gap-4 text-white">
+              <div class="flex flex-row gap-4 pb-4">
+                <div class="rounded-full bg-white/20 font-semibold px-2">
+                  SwiftUI
+                </div>
+                <div class="rounded-full bg-white/20 font-semibold px-2">
+                  FamilyControls API
+                </div>
+                <div class="rounded-full bg-white/20 font-semibold px-2">
+                  WidgetKit
+                </div>
+              </div>
+              <div class="flex flex-row items-center gap-4 pt-4 text-white">
                 <div>
                   <img class="w-16" src="https://i.imgur.com/duJGKIb.png" />
                 </div>
@@ -277,8 +307,7 @@
               </div>
               <!-- Subtitle -->
               <div class="flex flex-col gap-6 pb-10 pt-4 text-white font-bold">
-                Completo allows anyone to regain control of their lives. By linking apps to tasks and allowing you to
-                block entire applications...
+                Completo allows anyone to regain control of their time. Either by linking apps to tasks, blocking them until the task is completed, or by blocking entire applications as soon as you enter them, making you wait a small amount of time until it is available.
   
                 <div>
                   <!--<video width="320" height="240" autoplay controls>
@@ -287,8 +316,8 @@
                     </video>-->
   
                   <div
-                    class="opacity-20 flex w-fit flex-row rounded-full bg-white py-1 pl-3 pr-1 text-sm font-semibold uppercase text-black">
-                    See more
+                    class="flex w-fit flex-row rounded-full bg-white py-1 pl-3 pr-1 text-sm font-semibold uppercase text-zinc-500 group transition-all  hover:-rotate-1">
+                    <a href="https://www.completoapp.com/" class="group-hover:text-black group-hover:font-bold transition-all">See more</a>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5">
                       <path fill-rule="evenodd"
                         d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
@@ -310,19 +339,26 @@
               <!-- <div class="ribbon ribbon-top-right"><span>Apple Award</span></div>-->
               <div class="h-full overflow-hidden rounded-2xl">
                 <!-- Header -->
-                <div class="flex flex-row items-center gap-4 px-8 pt-8 text-white">
+                <div class="flex flex-row gap-4 pb-4 pt-8 pl-8">
+                  <div class="rounded-full bg-white/20 font-semibold px-2">
+                    SwiftUI
+                  </div>
+                  <div class="rounded-full bg-white/20 font-semibold px-2">
+                    Face Recognition
+                  </div>
+                </div>
+                <div class="flex flex-row items-center gap-4 px-8 pt-4 text-white">
                   <div>
                     <img class="w-16" src="https://i.imgur.com/6biv9sy.png" />
                   </div>
                   <div class="text-2xl font-bold">Blinky</div>
                 </div>
                 <!-- Subtitle -->
-                <div class="px-8 pb-14 pt-4 text-white font-bold">Blinky is an iPadOS app made for ALS patients. The app allows for
-                  ALS patients to regain part of the communication abilities. The app is controlled using only eyes and
-                  forehead movements.</div>
+                <div  class="px-8 pb-14 pt-4 text-white font-bold">Blinky is an iPadOS app made for ALS patients. The app allows ALS patients to regain a part of their communication abilities. The app is controlled using only eyes and forehead movements.
+                </div>
                 <img class="z-20 px-8 pb-14" src="https://i.imgur.com/sbxowzc.png" />
   
-                <img class="absolute bottom-0 z-10 h-full w-full rounded-2xl object-fill mix-blend-overlay"
+                <img class="pointer-events-none	 absolute bottom-0 z-10 h-full w-full rounded-2xl object-fill mix-blend-overlay"
                   src="https://i.imgur.com/YtkR0LX.png" />
   
                 <div class="absolute bottom-0 z-40 flex w-full justify-center p-4 pb-4 text-center font-bold text-white">
@@ -339,16 +375,36 @@
           <div class="grid grid-cols-1 md:grid-cols-2 mt-10 w-full gap-8">
             <div class="aa w-full">
               <div
-                class="bg-gradient-to-b from-blue-100 to-blue-300 row-span-3 flex h-full flex-col justify-between rounded-2xl border-4 border-blue-200 px-8 pt-8 text-left dark:border-2 dark:border-blue-800">
+                class="bg-gradient-to-b from-blue-100 to-blue-300 row-span-3 flex h-full flex-col justify-between items-start rounded-2xl border-4 border-blue-200 px-8 pt-8 text-left dark:border-2 dark:border-blue-800">
                 <!-- Header -->
-                <div class="flex flex-row items-center gap-4 text-white">
-                  <div>
-                    <img class="w-16" src="https://i.imgur.com/RNr5ESA.png" />
+              
+
+                <div class="flex flex-col">
+                  <div class="flex flex-row gap-4 pb-4 text-blue-600">
+                    <div class="rounded-full bg-blue-600/20 font-semibold px-2">
+                      SwiftUI
+                    </div>
+                    <div class="rounded-full bg-blue-600/20 font-semibold px-2">
+                      Prompt Engineering
+                    </div>
+                    <div class="rounded-full bg-blue-600/20 font-semibold px-2">
+                      ChatGPT
+                    </div>
+                    <div class="rounded-full bg-blue-600/20 font-semibold px-2">
+                      FastAPI
+                    </div>
                   </div>
-                  <div class="text-4xl font-bold text-blue-600">Nemo</div>
+  
+                  <div class="flex flex-row items-center gap-4 text-white">
+                    
+                    <div>
+                      <img class="w-16" src="https://i.imgur.com/RNr5ESA.png" />
+                    </div>
+                    <div class="text-4xl font-bold text-blue-600">Nemo</div>
+                  </div>
                 </div>
                 <!-- Subtitle -->
-                <div class="flex flex-col gap-6 pb-10 pt-4 text-blue-900">
+                <div class="flex flex-col gap-6 pb-10 pt-4 text-blue-900 items-start">
                   <div class="font-bold">
                     Nemo is an iOS App + Python backend project of a Physical Therapy assistant that uses ChatGPT to
                     generate an <b>AI Persona</b> of the user. This app has innovative ways of interacting with a LLM. The
@@ -362,24 +418,50 @@
             <div class="aa h-full w-full">
               <div class="flex h-full flex-col gap-8">
                 <!-- Halo Build card -->
-                <div style="background: linear-gradient(180deg, #29162E 0%, #2F262D 100%);  transform: translate3d(0,0,0);
+                <div style="transform: translate3d(0,0,0);
             -moz-transform: translate3d(0,0,0);
             -webkit-transform: translate3d(0,0,0);"
-                  class="cols-span-2 h-max w-full rounded-2xl border-4 border-gray-200 dark:border-2 dark:border-zinc-800">
+                  class="cols-span-2 h-max w-full rounded-2xl border-4 border-gray-200 dark:border-2 dark:border-red-900 bg-gradient-to-bl from-red-900 to-black">
                   <!-- <div class="ribbon ribbon-top-right"><span>Apple Award</span></div>-->
                   <div class="overflow-hidden">
                     <!-- Header -->
-                    <div class="flex flex-row items-center gap-4 px-8 pt-8 text-white">
-                      <div>
-                        <img class="w-16" src="https://i.imgur.com/6biv9sy.png" />
+                    <div class="flex flex-row gap-4 pt-8 px-8 text-red-200">
+                      <div class="rounded-full bg-red-400/20 font-semibold px-2">
+                        SwiftUI
                       </div>
-                      <div class="text-2xl font-bold">Blinky</div>
+                      <div class="rounded-full bg-red-400/20 font-semibold px-2">
+                        AppKIT
+                      </div>
+                      <div class="rounded-full bg-red-400/20 font-semibold px-2">
+                        CoreML
+                      </div>
                     </div>
-                    <!-- Subtitle -->
-                    <div class="px-8 pb-14 pt-4 text-white font-bold">Lorem ipsum</div>
+                    <!--<div class="flex flex-row items-center gap-4 px-8 pt-8 pb-8 text-white">
+                      <div class="grid grid-cols-2  lg:flex-row gap-4 justify-between w-full">
+                        <div class="flex flex-row lg:flex-col gap-4 bg-blue-300">
+                          <img class="w-16 h-16" src="https://i.imgur.com/9NjvQdd.png" />
+                          <div class="font-bold text-red-500">A macOS menu bar app that uses CoreML to remove the background of images and that allow to easily create color selection masks.</div>
+                        </div>
+                        <img class="object-contain rounded-lg hue-rotate-[120deg]" style="max-height: 300px" src="https://i.imgur.com/lzB2vkr.png"/>
+                      </div>
+                    </div>-->
+                    <div class="flex flex-row items-center gap-4 px-8 pt-8 pb-8 text-white">
+                      <div class="grid lg:grid-cols-2 grid-cols-1 md:grid-cols-1 grid-flow-row lg:flex-row gap-4 justify-between w-full">
+                        <div class="flex flex-row lg:flex-col gap-4">
+                          <img class="w-16 h-16" src="https://i.imgur.com/9NjvQdd.png" />
+                          <div class="font-bold text-red-500">A macOS menu bar app that uses CoreML to remove the background of images and that allow to easily create color selection masks.</div>
+                        </div>
+                        <div class="w-full flex rounded-lg   place-content-center ">
+                          <img class=" object-contain rounded-lg hue-rotate-[120deg]" style="max-height: 300px" src="https://i.imgur.com/lzB2vkr.png"/>
+                        </div>
+                      </div>
+                    </div>
+
+
                   </div>
                 </div>
                 <!-- End Halo Build card -->
+                
   
                 <!-- Halo Build card -->
                 <div style="transform: translate3d(0,0,0);
@@ -389,6 +471,17 @@
                   <!-- <div class="ribbon ribbon-top-right"><span>Apple Award</span></div>-->
                   <div class="overflow-hidden">
                     <!-- Header -->
+                    <div class="flex flex-row gap-4 pt-8 px-8 text-yellow-600">
+                      <div class="rounded-full bg-yellow-500/20 font-semibold px-2">
+                        SwiftUI
+                      </div>
+                      <div class="rounded-full bg-yellow-500/20 font-semibold px-2">
+                        AppKIT
+                      </div>
+                      <div class="rounded-full bg-yellow-500/20 font-semibold px-2">
+                        SFSymbols
+                      </div>
+                    </div>
                     <div class="flex flex-row items-center gap-4 px-8 pt-8 text-white">
                       <div>
                         <img class="w-16" src="https://i.imgur.com/molwEJj.png" />
@@ -397,7 +490,7 @@
                     </div>
                     <!-- Subtitle -->
                     <div class="font-bold px-8 pb-8 pt-4 text-yellow-800 text-left flex flex-col gap-5">
-                      A beutifully designed Mac menu bar app to easily search and copy SFSymbols icons.
+                      A beautifully designed Mac menu bar app to easily search and copy SFSymbols icons.
   
                       <video class="h-full border-4 border-white object-cover object-right-top rounded-xl" id="bts-2023"
                         autoplay="" loop="" data-inline-media="" muted="" preload="auto" aria-hidden="true"
@@ -422,23 +515,74 @@
   
   
       <!-- INTERACTIONS SECTION -->
-      <div class="mt-0 p-6 grid grid-cols-10">
-        <div id="myCanva"
+      <div class="mt-0 p-6 grid grid-cols-10" >
+        <div id="myCanva_2"
           class="z-20 h-full relative col-span-10 lg:col-start-2 lg:col-span-8 2xl:col-start-3 2xl:col-span-6">
   
-          <div class="section section3 bg-zinc-200 rounded-xl overflow-hidden border-4 border-zinc-300 shadow-2xl shadow-gray-500/50 dark:shadow-none">
-            <div class="horizontal p-10 rounded-lg flex gap-8">
+          <div  class="section section3 bg-zinc-200 rounded-xl  border-4 border-zinc-300 shadow-2xl shadow-gray-500/50 dark:shadow-none">
+            <div class="horizontal p-10 rounded-lg flex gap-8" data-scroll >
               <!--<section class=" bg-pink-400 rounded-lg" style=" aspect-ratio: 1/1; max-height: 80vh; max-width: 80vw">
                 <div class="w-full h-full object-fill overflow-clip rounded-xl">
                   <img src="https://i.imgur.com/AGqtTu1.png">
                 </div>
               </section>-->
               <section class=" bg-pink-400 rounded-lg h-full" style="aspect-ratio: 1/1; max-width: 80vh">
-                <div class="w-full h-full object-fill overflow-clip rounded-lg">
-                  <img src="https://i.imgur.com/AGqtTu1.png">
+                <div class="w-full h-full object-fill overflow-clip rounded-lg shadow-xl border border-4 border-zinc-400">
+                  <img class="object-cover w-full h-full" src="https://i.imgur.com/AGqtTu1.png">
+                </div>
+              </section>
+             
+              <section class="w-fit rounded-lg h-full">
+                <div class=" h-full object-contain overflow-clip rounded-lg shadow-xl border border-4 border-white">
+                  <!--<img class="object-cover w-full h-full" src="https://i.imgur.com/sOsiARd.png">-->
+                  <video class="h-full object-cover object-right-top" id="bts-2023"
+                  autoplay="" loop="" data-inline-media="" muted="" preload="auto" aria-hidden="true"
+                  data-inline-media-plugins="PlayPauseButton, LoadTimeout" data-load-timeout="5000"
+                  data-inline-media-basepath="/105/media/us/home/2023/7f9f4504-ae23-4873-b01a-8f803990d57f/anim/bts-hero"
+                  src="https://i.imgur.com/VSeY8Vd.mp4" playsinline="">
+                    Your browser does not support the video tag.
+                </video>
                 </div>
               </section>
               <section class=" bg-pink-400 rounded-lg h-full" style=" aspect-ratio: 1/1; max-height: 80vh">
+                <div class="w-full h-full object-fill overflow-clip rounded-lg shadow-xl border border-4 border-pink-400">
+                  <img src="https://i.imgur.com/mOzGJOO.jpeg">
+                </div>
+              </section>
+              <section class=" bg-pink-400 rounded-lg h-full" style=" aspect-ratio: 1/1; max-height: 80vh">
+                <div class="w-full h-full object-fill overflow-clip rounded-lg shadow-xl border border-4 border-blue-600">
+                  <img class="object-cover w-full h-full" src="https://i.imgur.com/ISgSHAD.png">
+                </div>
+              </section>
+
+              <section class="w-fit rounded-lg h-full">
+                <div class=" h-full object-contain overflow-clip rounded-lg shadow-xl border border-4 border-white">
+                  <video class="h-full object-cover object-right-top" id="littleQuoter_video"
+                  autoplay="" loop="" data-inline-media="" muted="" preload="auto" aria-hidden="true"
+                  data-inline-media-plugins="PlayPauseButton, LoadTimeout" data-load-timeout="5000"
+                  data-inline-media-basepath="/105/media/us/home/2023/7f9f4504-ae23-4873-b01a-8f803990d57f/anim/bts-hero"
+                  src="https://i.imgur.com/XdY9zeB.mp4" playsinline="">
+                    Your browser does not support the video tag.
+                </video>
+                </div>
+              </section>
+
+              <section class=" bg-pink-400 rounded-lg h-full" style=" aspect-ratio: 1/1; max-height: 80vh">
+                <div class="w-full h-full object-fill overflow-clip rounded-lg shadow-xl border border-4 border-zinc-300">
+                  <img class="object-cover w-full h-full" src="https://i.imgur.com/iAC1zIU.png">
+                </div>
+              </section>
+              <section class=" bg-pink-400 rounded-lg h-full" style=" aspect-ratio: 1/1; max-height: 80vh">
+                <div class="w-full h-full object-fill overflow-clip rounded-lg shadow-xl border border-4 border-blue-500">
+                  <img class="object-cover w-full h-full" src="https://i.imgur.com/iptC5PI.png">
+                </div>
+              </section>
+              <section class=" bg-pink-400 rounded-lg h-full" style=" aspect-ratio: 1/1; max-height: 80vh; max-width: 100%">
+                <div class="w-full h-full object-contain overflow-clip rounded-lg shadow-xl border border-4 border-zinc-400">
+                  <img class="object-cover w-full h-full" src="https://i.imgur.com/sOsiARd.png">
+                </div>
+              </section>   
+              <!--<section class=" bg-pink-400 rounded-lg h-full" style=" aspect-ratio: 1/1; max-height: 80vh">
                 <div class="w-full h-full">
                   This is a test
                 </div>
@@ -462,31 +606,8 @@
                 <div class="w-full h-full">
                   This is a test
                 </div>
-              </section>
-              <section class=" bg-pink-400 rounded-lg h-full" style=" aspect-ratio: 1/1; max-height: 80vh">
-                <div class="w-full h-full">
-                  This is a test
-                </div>
-              </section>
-              <section class=" bg-pink-400 rounded-lg h-full" style=" aspect-ratio: 1/1; max-height: 80vh">
-                <div class="w-full h-full">
-                  This is a test
-                </div>
-              </section>
-              <section class=" bg-pink-400 rounded-lg h-full" style=" aspect-ratio: 1/1; max-height: 80vh">
-                <div class="w-full h-full">
-                  This is a test
-                </div>
-              </section>
-              <section class=" bg-pink-400 rounded-lg h-full" style=" aspect-ratio: 1/1; max-height: 80vh">
-                <div class="w-full h-full">
-                  This is a test
-                </div>
-              </section>
-              <section class=" bg-pink-400 rounded-lg h-full" style=" aspect-ratio: 1/1; max-height: 80vh">
-                <div class="w-full h-full">
-                  This is a test
-                </div>
+              </section>-->
+              <section class=" bg-transparent rounded-lg h-full" style="width: 10vw">
               </section>
             </div>
           </div>
@@ -495,7 +616,7 @@
       <!-- ENDS INTERACTIONS SECTION -->
   
       <div class="mt-0 p-6 grid grid-cols-10">
-        <div id="myCanva"
+        <div id="myCanva_3"
           class=" bg-purple-300/[.9] dark:bg-white/[.05] shadow-2xl shadow-gray-500/50 dark:shadow-none z-20 h-full rounded-2xl overflow-hidden relative col-span-10 lg:col-start-2 lg:col-span-8 2xl:col-start-3 2xl:col-span-6">
           <!-- style="background-color: rgba(255, 255, 255, 0.05);"-->
   
@@ -597,7 +718,7 @@
               📍</div>
   
   
-            I'm Miguel Ferreira, and I am currently in the first year of my Master's in Computer Science and Engineering
+            I'm Miguel Ferreira, and I am currently working full-time as a Product Engineer at Unbabel, a YC backed startup, based in Lisbon. I am also finishing my Master's in Computer Science and Engineering
             <span
               class="inline-block text-base px-1 font-bold text-blue-500 bg-blue-100 bg-opacity-100 dark:bg-opacity-10 transition-all hover:bg-opacity-100 hover:shadow-blue-300/20 hover:shadow-xl hover:scale-105 hover:rotate-2 rounded-lg">
               @Instituto Superior Técnico</span>. I've just finished working on a research project <span
@@ -609,8 +730,8 @@
               - Digital Global Unit</span> where I created a framework for measuring corporate ethics in Artificial
             Intelligence models.
   
-            <br /><br />
   
+            <!--
             Now I am looking for a Summer Internship in a dynamic and demanding environment! I would love to work in
             something that could bring together my love for
   
@@ -622,6 +743,7 @@
             <span
               class="inline-block text-base px-1 font-bold text-yellow-500 bg-yellow-100 bg-opacity-100 dark:bg-opacity-10 transition-all hover:bg-opacity-100 hover:shadow-yellow-300/20 hover:shadow-xl hover:scale-105 hover:-rotate-2 rounded-lg">
               Artificial Intelligence</span>
+            -->
           </div>
         </div>
       </div>
@@ -629,6 +751,8 @@
   
       <div class="mt-0 md:mt-10 h-10"></div>
   
+   
+
       <style>
         h1 {
           font-size: 5rem
@@ -1035,22 +1159,25 @@
     -->
   
     </main>
-    </div>
     
     
     </div>
   </div>
 
 
-  <script id="main-script-1" type="module" src="index.js"></script>
+  <script id="main-script-1" type="module" src="emptyjs.js"></script>
+  <script id="main-script-2" src="emptyjs.js"></script>
+  <!--
+    <script id="main-script-1" type="module" src="index.js"></script>
   <script id="main-script-2" src="newIndex.js"></script>
-  <script id="main-script-3" type="module" src="indexJS.js"></script>
-  <script>
-    setSectionAnimation();
-  </script>
+  -->
+
+<script>
+console.log("Index.html reached script section")
+</script>
 
 
 </body>
-<!--<script src="barbaConfiguration.js"></script>-->
+<script src="barbaConfiguration.js"></script>
 
 </html>
